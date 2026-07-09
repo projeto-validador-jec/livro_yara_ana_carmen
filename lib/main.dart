@@ -10,8 +10,8 @@ class Historia {
   final String autora;
   final Map<String, String> titulos;
   final Map<String, String> conteudos;
-  final String urlImagem; // Imagem puxada direto da internet
-  final IconData iconeNativo; // Ícone nativo do Flutter para o Menu
+  final String urlImagem;
+  final IconData iconeNativo;
 
   Historia({
     required this.autora,
@@ -25,7 +25,7 @@ class Historia {
   String getConteudo(String lang) => conteudos[lang] ?? conteudos['pt']!;
 }
 
-// 2. Banco de Dados com as histórias, imagens online e ícones nativos
+// 2. Banco de Dados com as histórias, imagens online/locais e ícones nativos
 class BancoDeHistorias {
   static List<Historia> todasAsHistorias = [
     // ==========================================
@@ -33,7 +33,7 @@ class BancoDeHistorias {
     // ==========================================
     Historia(
       autora: 'Yara',
-      urlImagem: 'https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=800&q=80',
+      urlImagem: 'assets/images/casinha_de_livros.png',
       iconeNativo: Icons.menu_book,
       titulos: {
         'pt': 'A Casinha de Livros do Papai Luiz',
@@ -48,7 +48,7 @@ class BancoDeHistorias {
     ),
     Historia(
       autora: 'Yara',
-      urlImagem: 'https://images.unsplash.com/photo-1518014545938-4f703db2bd5c?auto=format&fit=crop&w=800&q=80',
+      urlImagem: 'assets/images/as_formigas.png',
       iconeNativo: Icons.bug_report,
       titulos: {
         'pt': 'A Briga das Formigas e a Perna que Balançava',
@@ -63,7 +63,7 @@ class BancoDeHistorias {
     ),
     Historia(
       autora: 'Yara',
-      urlImagem: 'https://images.unsplash.com/photo-1497034825429-c343d7c6a68f?auto=format&fit=crop&w=800&q=80',
+      urlImagem: 'assets/images/picole.png',
       iconeNativo: Icons.icecream,
       titulos: {
         'pt': 'O Picolé Premiado e o Coração Apertado',
@@ -78,7 +78,7 @@ class BancoDeHistorias {
     ),
     Historia(
       autora: 'Yara',
-      urlImagem: 'https://images.unsplash.com/photo-1559825481-12a05cc00344?auto=format&fit=crop&w=800&q=80',
+      urlImagem: 'assets/images/guarda_chuva_amarelo.png',
       iconeNativo: Icons.umbrella,
       titulos: {
         'pt': 'O Guarda-Chuva Amarelinho e o Sonho Realizado',
@@ -97,7 +97,7 @@ class BancoDeHistorias {
     // ==========================================
     Historia(
       autora: 'Ana',
-      urlImagem: 'https://images.unsplash.com/photo-1516467508483-a7212febe31a?auto=format&fit=crop&w=800&q=80',
+      urlImagem: 'assets/images/porquinho.png',
       iconeNativo: Icons.savings,
       titulos: {
         'pt': 'O Porquinho',
@@ -112,7 +112,7 @@ class BancoDeHistorias {
     ),
     Historia(
       autora: 'Ana',
-      urlImagem: 'https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=800&q=80',
+      urlImagem: 'assets/images/vovo_brava.png',
       iconeNativo: Icons.directions_run,
       titulos: {
         'pt': 'Luizinho e a Vovó Brava',
@@ -127,7 +127,7 @@ class BancoDeHistorias {
     ),
     Historia(
       autora: 'Ana',
-      urlImagem: 'https://images.unsplash.com/photo-1519689680058-324335c77eba?auto=format&fit=crop&w=800&q=80',
+      urlImagem: 'assets/images/o_boneco_que_virou_irmao.png',
       iconeNativo: Icons.child_care,
       titulos: {
         'pt': 'O Boneco que Virou Irmão',
@@ -136,13 +136,13 @@ class BancoDeHistorias {
       },
       conteudos: {
         'pt': 'Um dia, mamãe disse:\n- Vou sair... e volto com um boneco novo!\n\nNós acreditamos! Ficamos esperando... Com saudade... E até choramos. Papi tentou ajudar. Deu balas e pirulitos, tentando nos acalentar. Ficamos mais calmas, mas acabamos dormindo meladas de doce.\n\nA vovó levou um susto quando viu a gente assim:\n- Meu Deus! Vão tomar banho agora!!\n\nEu e Carminha nos juntamos, aguardando a chegada do boneco. Meus Deus!!! Quanta ansiedade!! Falamos uma para outra:\n- Será que já está na hora de mamãe chegar? Como será esse boneco novo?\n\nAté que vimos:\nOba! Mamãe chegou!\n- Será que trouxe nosso boneco?\n\nNossos coraçõezinhos batiam. No começo era só tum-tum, tum-tum... E de repente ficou tum...tum...tum...tum...tum...tum! Quanta alegria! Agora temos mais um boneco.\n\nMamãe trouxe um presente enroladinho. Abriu devagar... Era um boneco! Tomei o boneco das mãos da mamãe e sai correndo com ele no colo... Mas tropecei.\n\nTum!\nQue susto! Mas deu tudo certo. O boneco na verdade, era meu irmãozinho Lúcio. Graças ao Papi do Céu, não aconteceu nada com ele.\n\nE daquele dia em diante, a gente entendeu: Os melhores presentes não vêm da loja. Vêm enroladinhos, chorando... E vira irmão pra vida inteira.',
-        'en': 'One day, Mom said:\n- I\'m going out... and I\'ll be back with a new doll!\n\nWe believed her! We waited... Missing her... And we even cried. Daddy tried to help. He gave us candies and lollipops, trying to comfort us. We calmed down, but ended up falling asleep sticky with sweets.\n\nGrandma got a scare when she saw us like that:\n- My God! Go take a bath right now!!\n\nCarminha and I got together, waiting for the doll to arrive. My God!!! So much anxiety!! We said to each other:\n- Is it time for Mom to arrive yet? What will this new doll be like?\n\nUntil we saw:\nYay! Mom arrived!\n- Did she bring our doll?\n\nOur little hearts were beating. At first it was just thump-thump, thump-thump... And suddenly it went thump...thump...thump...thump...thump...thump! So much joy! Now we have one more doll.\n\nMom brought a little bundled up gift. She opened it slowly... It was a doll! I took the doll from Mom\'s hands and ran with him in my arms... But I tripped.\n\nThump!\nWhat a scare! But everything was fine. The doll, actually, was my little brother Lúcio. Thank God, nothing happened to him.\n\nAnd from that day on, we understood: The best gifts don\'t come from the store. They come bundled up, crying... And become a brother for a lifetime.',
+        'en': 'One day, Mom said:\n- I\'m going out... and I\'ll be back with a new doll!\n\nWe believed her! We waited... Missing her... And we even cried. Daddy tried to help. He gave us candies and lollipops, trying to comfort us. We calmed down, but ended up falling asleep sticky with sweets.\n\nGrandma got a scare when she saw us like that:\n- My God! Go take a bath right now!!\n\nCarminha and I got together, waiting for the doll to arrive. My God!!! So much anxiety!! We said to each other:\n- Is it time for Mom to arrive yet? What will this new doll be like?\n\nUntil we saw:\nYay! Mom arrived!\n- Did she bring our doll?\n\nOur little hearts were beating. At first it was just thump-thump, thump-thump... And suddenly it went thump...thump...thump...thump...thump...thump! So much joy! Now we have one more doll.\n\nMom brought a little bundled up gift. She opened it slowly... It was a doll! I took the doll from Mom\'s hands and ran with him in my arms... But I tripped.\n\nThump!\nWhat a scare! But everything was fine. The doll, actually, was my little brother Lúcio. Thank God, nothing happened to him.\n\nAnd from that day on, we understood: The best gifts don don\'t come from the store. They come bundled up, crying... And become a brother for a lifetime.',
         'de': 'Eines Tages sagte Mama:\n- Ich gehe raus... und komme mit einer neuen Puppe zurück!\n\nWir haben es geglaubt! Wir warteten... Wir vermissten sie... Und wir weinten sogar. Papa versuchte zu helfen. Er gab uns Bonbons und Lutscher und versuchte, uns zu trösten. Wir beruhigten uns, schliefen aber klebrig von Süßigkeiten ein.\n\nOma bekam einen Schreck, als sie uns so sah:\n- Mein Gott! Geht sofort baden!!\n\nCarminha und ich setzten uns zusammen und warteten auf die Ankunft der Puppe. Mein Gott!!! So viel Aufregung!! Wir sagten zueinander:\n- Ist es schon Zeit für Mamas Ankunft? Wie wird diese neue Puppe sein?\n\nBis wir sahen:\nHurra! Mama ist da!\n- Hat sie unsere Puppe mitgebracht?\n\nUnsere kleinen Herzen schlugen. Zuerst machte es nur bumm-bumm, bumm-bumm... Und plötzlich machte es bumm...bumm...bumm...bumm...bumm...bumm! So viel Freude! Jetzt haben wir noch eine Puppe.\n\nMama brachte ein kleines eingewickeltes Geschenk mit. Sie öffnete es langsam... Es war eine Puppe! Ich nahm Mama die Puppe aus den Händen und rannte mit ihr auf dem Arm los... Aber ich stolperte.\n\nBumm!\nWas für ein Schreck! Aber alles ging gut. Die Puppe war eigentlich mein kleiner Bruder Lúcio. Gott sei Dank ist ihm nichts passiert.\n\nUnd von diesem Tag an haben wir verstanden: Die besten Geschenke kommen nicht aus dem Laden. Sie kommen eingewickelt, weinend... Und werden zu einem Bruder fürs Leben.',
       },
     ),
     Historia(
       autora: 'Ana',
-      urlImagem: 'https://images.unsplash.com/photo-1627308595229-7830f5c92811?auto=format&fit=crop&w=800&q=80',
+      urlImagem: 'assets/images/salsicha.png',
       iconeNativo: Icons.fastfood,
       titulos: {
         'pt': 'Salsicha Escondida da Semana Santa',
@@ -161,7 +161,7 @@ class BancoDeHistorias {
     // ==========================================
     Historia(
       autora: 'Carmem',
-      urlImagem: 'https://images.unsplash.com/photo-1507608616759-54f48f0af0ee?auto=format&fit=crop&w=800&q=80',
+      urlImagem: 'assets/images/todos_na_bacia.png',
       iconeNativo: Icons.bathtub,
       titulos: {
         'pt': 'O Dia em que Todos Caíram na Bacia',
@@ -176,7 +176,7 @@ class BancoDeHistorias {
     ),
     Historia(
       autora: 'Carmem',
-      urlImagem: 'https://images.unsplash.com/photo-1558981359-219d6364c9c8?auto=format&fit=crop&w=800&q=80',
+      urlImagem: 'assets/images/a_boneca_blabla.png',
       iconeNativo: Icons.face,
       titulos: {
         'pt': 'A Boneca Bláblá e a Menina dos Cabelos Longos',
@@ -191,7 +191,7 @@ class BancoDeHistorias {
     ),
     Historia(
       autora: 'Carmem',
-      urlImagem: 'https://images.unsplash.com/photo-1504280633854-5db951e70e30?auto=format&fit=crop&w=800&q=80',
+      urlImagem: 'https://image.pollinations.ai/prompt/cute%20childrens%20book%20illustration%20of%20kids%20around%20an%20old%20wood%20stove%20banging%20pots?width=800&height=600&nologo=true',
       iconeNativo: Icons.soup_kitchen,
       titulos: {
         'pt': 'O Fogão a Lenha da Mamãe',
@@ -199,14 +199,14 @@ class BancoDeHistorias {
         'de': 'Mamas Holzofen',
       },
       conteudos: {
-        'pt': 'Nós morávamos no Sítio São Luiz Gonzaga. E nesse sítio tinha um fogão a lenha.\n\nMamãe fazia umas comidas muito gostosas. Todo mundo adorava. Os filhos eram apaixonados pela comida da mamãe. Mamãe com um monte de filho, né? Os sete filhos.\n\nAí, quando estava chegando a hora do almoço, que estava todo mundo em casa, rodeavam o fogão, esperando a comida ficar pronta. E nisso, todo mundo, pegava tampas de panela, batia e cantava: BLÉM BLÉM BLÃO! TRÉIM! BLÉM BLÉM BLÃO! Era uma alegria, era uma festa. Ia chegar o almoço! Mas o melhor era que estava todo mundo junto, perto da mamãe.\n\nE mamãe ficava olhando aquilo tudo. E não brigava, não. Ela até gostava, porque estava todo mundo juntinho dela, esperando o almoço. Era um momento de muita alegria pra todos nós.\n\nTodo mundo cantando, festejando... e quando a mamãe colocava a comida sobre a mesa, nossa... era uma gritaria só:\n- A comida chegou, a comida chegou! Oba, chegou a comida.\n\nEra assim a nossa vida quando criança. A diversão estava ali. A gente se divertia perto da mamãe. Fazia as artes também né? Mas tínhamos aqueles momentos de ficar perto dela ali, no fogão. Momentos de reunião dos filhos junto a ela.\n\nNão posso deixar de citar que o tempero dela era muito gostoso. Quem sentia o cheiro ao passar perto da minha casa quando ela estava cozinhando, falava assim:\n- Eh, Dona Juju, me dá um pouquinho de farinha pra comer com esse cheiro.\n\nAté hoje, eu falo que parece que estou sentindo o cheiro e o sabor daquela comidinha simples e gostosa feita com tanto amor. Porque na casa, o fogão a lenha não era só para fazer comida. Era para reunir, para cantar, para esperar junto.\n\nOh!! Que saudades que tenho do tempo que só volta em nossa lembrança.',
+        'pt': 'Nós morávamos no Sítio São Luiz Gonzaga. E nesse sítio tinha um fogão a lenha.\n\nMamãe fazia umas comidas muito gostosas. Todo mundo adorava. Os filhos eram apaixonados pela comida da mamãe. Mamãe com um monte de filho, né? Os sete filhos.\n\nAí, quando estava chegando a hora do almoço, que estava todo mundo em casa, rodeavam o fogão, esperando a comida ficar pronta. E nisso, todo mundo, pegava tampas de panela, batia e cantava: BLÉM BLÉM BLÃO! TRÉIM! BLÉM BLÉM BLÃO! Era uma alegria, era uma festa. Ia chegar o almoço! Mas o melhor era que estava todo mundo junto, perto da mamãe.\n\nE mamãe ficava olhando aquilo tudo. E não brigava, não. Ela até gostava, porque estava todo mundo juntinho dela, esperando o almoço. Era um momento de muita alegria pra todos nós.\n\nTodo mundo cantando, festejando... e quando a mamãe colocava a comida sobre a mesa, nossa... era uma gritaria só:\n- A comida chegou, a comida chegou! Oba, chegou a comida.\n\nEra assim a nossa vida quando criança. A diversão estava ali. A gente se divertia perto da mamãe. Fazia as artes também né? Mas tínhamos aqueles momentos de ficar perto dela ali, no fogão. Momentos de reunião dos filhos junto a ela.\n\nNão posso deixar de citar que o tempero dela era muito gostoso. Quem sentia o cheiro ao passar perto da minha casa quando ela estava cozinhando, falava assim:\n- Eh, Dona Juju, me dá um pouquinho de farinha pra comer com esse cheiro.\n\nAté hoje, eu falo que parece que estou sentindo o cheiro e o sabor daquela comidinha simple e gostosa feita com tanto amor. Porque na casa, o fogão a lenha não era só para fazer comida. Era para reunir, para cantar, para esperar junto.\n\nOh!! Que saudades que tenho do tempo que só volta em nossa lembrança.',
         'en': 'We lived at the São Luiz Gonzaga Farm. And on this farm, there was a wood-burning stove.\n\nMom cooked very delicious food. Everyone loved it. The children were in love with Mom\'s food. Mom with a lot of kids, right? The seven children.\n\nSo, when lunchtime was approaching, and everyone was home, they gathered around the stove, waiting for the food to be ready. And in this, everyone would grab pot lids, bang them and sing: CLANG CLANG CLANG! CLING! CLANG CLANG CLANG! It was a joy, it was a party. Lunch was about to arrive! But the best part was that everyone was together, close to Mom.\n\nAnd Mom would watch it all. And she didn\'t scold us, no. She even liked it, because everyone was close to her, waiting for lunch. It was a moment of great joy for all of us.\n\nEveryone singing, celebrating... and when Mom put the food on the table, wow... it was just shouting:\n- The food is here, the food is here! Yay, the food is here.\n\nThat\'s how our life was as children. The fun was there. We had fun close to Mom. We did mischief too, right? But we had those moments of being close to her there, at the stove. Moments of gathering the children with her.\n\nI can\'t help but mention that her seasoning was very delicious. Whoever smelled it when passing near my house when she was cooking, would say:\n- Hey, Dona Juju, give me a little bit of flour to eat with this smell.\n\nTo this day, I say that it feels like I\'m smelling and tasting that simple and delicious food made with so much love. Because in the house, the wood-burning stove was not just for cooking food. It was to gather, to sing, to wait together.\n\nOh!! How I miss the time that only returns in our memories.',
         'de': 'Wir lebten auf der Farm São Luiz Gonzaga. Und auf dieser Farm gab es einen Holzofen.\n\nMama kochte sehr leckeres Essen. Jeder liebte es. Die Kinder waren verliebt in Mamas Essen. Mama mit einem Haufen Kinder, nicht wahr? Die sieben Kinder.\n\nAlso, wenn die Mittagszeit nahte und alle zu Hause waren, versammelten sie sich um den Ofen und warteten darauf, dass das Essen fertig wurde. Und dabei schnappte sich jeder Topfdeckel, schlug darauf und sang: KLANG KLANG KLANG! KLING! KLANG KLANG KLANG! Es war eine Freude, es war ein Fest. Das Mittagessen war gleich da! Aber das Beste war, dass alle zusammen waren, in der Nähe von Mama.\n\nUnd Mama schaute sich das alles an. Und sie schimpfte nicht mit uns, nein. Sie mochte es sogar, weil alle nah bei ihr waren und auf das Mittagessen warteten. Es war ein Moment großer Freude für uns alle.\n\nAlle sangen, feierten... und wenn Mama das Essen auf den Tisch stellte, wow... gab es nur noch Geschrei:\n- Das Essen ist da, das Essen ist da! Hurra, das Essen ist da.\n\nSo war unser Leben als Kinder. Der Spaß war da. Wir hatten Spaß in der Nähe von Mama. Wir haben auch Unfug gemacht, nicht wahr? Aber wir hatten diese Momente, in denen wir ihr nah waren, dort am Ofen. Momente, in denen die Kinder bei ihr versammelt waren.\n\nIch muss unbedingt erwähnen, dass ihre Würzung sehr lecker war. Wer es roch, wenn er an unserem Haus vorbeiging, während sie kochte, sagte:\n- Hey, Dona Juju, gib mir ein bisschen Mehl, um es mit diesem Geruch zu essen.\n\nBis heute sage ich, dass es sich anfühlt, als würde ich dieses einfache und leckere Essen, das mit so viel Liebe gemacht wurde, riechen und schmecken. Denn im Haus war der Holzofen nicht nur zum Kochen da. Er war dazu da, sich zu versammeln, zu singen, gemeinsam zu warten.\n\nOh!! Wie sehr vermisse ich die Zeit, die nur in unseren Erinnerungen zurückkehrt.',
       },
     ),
     Historia(
       autora: 'Carmem',
-      urlImagem: 'https://images.unsplash.com/photo-1516594870020-f16ce616238b?auto=format&fit=crop&w=800&q=80',
+      urlImagem: 'https://image.pollinations.ai/prompt/cute%20childrens%20book%20illustration%20of%20kids%20filling%20tin%20cans%20with%20little%20stones?width=800&height=600&nologo=true',
       iconeNativo: Icons.construction,
       titulos: {
         'pt': 'As Latinhas de Pedrinhas',
@@ -313,7 +313,7 @@ class _TelaHistoriaState extends State<TelaHistoria> {
     if (idioma == 'de') ttsLang = 'de-DE';
 
     await _flutterTts.setLanguage(ttsLang);
-    await _flutterTts.setSpeechRate(0.45); // Um pouco mais lento para ser amigável às crianças
+    await _flutterTts.setSpeechRate(0.45);
 
     if (mounted) {
       setState(() {
@@ -363,7 +363,7 @@ class _TelaHistoriaState extends State<TelaHistoria> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                // Container da Imagem com fallback para Ícone Nativo
+                // Container da Imagem Inteligente (Aceita tanto Local quanto Web)
                 Container(
                   height: 250,
                   width: double.infinity,
@@ -376,7 +376,8 @@ class _TelaHistoriaState extends State<TelaHistoria> {
                   ),
                   child: ClipRRect(
                     borderRadius: BorderRadius.circular(16),
-                    child: Image.network(
+                    child: widget.historia.urlImagem.startsWith('http')
+                        ? Image.network(
                       widget.historia.urlImagem,
                       fit: BoxFit.cover,
                       loadingBuilder: (context, child, loadingProgress) {
@@ -390,6 +391,12 @@ class _TelaHistoriaState extends State<TelaHistoria> {
                           ),
                         );
                       },
+                      errorBuilder: (context, error, stackTrace) =>
+                          Icon(widget.historia.iconeNativo, size: 80, color: Colors.grey),
+                    )
+                        : Image.asset(
+                      widget.historia.urlImagem,
+                      fit: BoxFit.cover,
                       errorBuilder: (context, error, stackTrace) =>
                           Icon(widget.historia.iconeNativo, size: 80, color: Colors.grey),
                     ),
